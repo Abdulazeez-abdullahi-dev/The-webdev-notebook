@@ -97,6 +97,24 @@ if (guide && !document.querySelector('#capstone-project')) {
  panel.append(list);
  text(panel, 'h3', 'Definition of done');
  text(panel, 'p', 'A reviewer can run the project from its README, understand the data model, complete a core stock workflow, see clear validation and error feedback, and verify that protected actions are enforced outside the browser.');
+ const assessment = document.createElement('section');
+ assessment.className = 'stage-assessments';
+ text(assessment, 'h3', 'Stage exit challenges');
+ text(assessment, 'p', 'Complete each challenge without copying a finished solution. Explain your choices and keep the work in your Git history.');
+ const checks = [
+  'Stage 1 — Web foundations: explain a browser request from URL to page, create a project folder from the terminal, and make a clean Git commit.',
+  'Stage 2 — HTML and CSS: build a semantic, responsive page with labelled form controls, visible keyboard focus and readable contrast.',
+  'Stage 3 — JavaScript foundations: write reusable functions, transform an array of objects, and validate user input without mutating data unexpectedly.',
+  'Stage 4 — Browser programming and APIs: build a form-driven interface that fetches remote data and handles loading, empty, success and error states.',
+  'Stage 5 — React development: build a small multi-page product interface using components, props, state, controlled inputs and client-side routes.',
+  'Stage 6 — Backend and databases: implement a validated API backed by relational tables, foreign keys and a transaction for a multi-step operation.',
+  'Stage 7 — Professional development: open a reviewed pull request, add tests for critical rules, enforce permissions and deploy a preview safely.',
+  'Stage 8 — Portfolio practice: publish one complete project with a useful README, screenshots, a live demo, tests and a clear explanation of trade-offs.'
+ ];
+ const assessmentList = document.createElement('ol');
+ checks.forEach(item => text(assessmentList, 'li', item));
+ assessment.append(assessmentList);
+ panel.append(assessment);
  guide.append(panel);
 }
 })();
