@@ -68,10 +68,10 @@
       </div>
       <div class="progress-panel" aria-labelledby="progress-heading">
         <div class="progress-copy">
-          <div><h3 id="progress-heading">Your learning progress</h3><p id="progress-summary">0 of 25 chapters completed</p></div>
+          <div><h3 id="progress-heading">Your learning progress</h3><p id="progress-summary">0 of 30 chapters completed</p></div>
           <strong id="progress-percent">0%</strong>
         </div>
-        <div class="progress-track" role="progressbar" aria-label="Chapter completion" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+        <div class="progress-track" role="progressbar" aria-label="Chapter completion" aria-valuemin="0" aria-valuemax="30" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
         <div class="progress-footer"><span id="progress-next">Start with chapter 1</span><button class="button button-primary" id="continue-learning" type="button">Start learning</button></div>
         <p class="progress-storage">Progress is saved in this browser.</p>
       </div>
@@ -383,6 +383,30 @@ console.assert(canIssue(-1, 5) === false);</code></pre>
           <p>Before adding a framework or service, explain the problem it solves, its operational cost, and how you would test and maintain it.</p>
         </div><button class="chapter-toggle" type="button" data-chapter-toggle="30" aria-pressed="false">Mark complete</button></article>
       </div>
+
+      <section class="playground-panel" aria-labelledby="playground-heading">
+        <div class="playground-intro">
+          <p class="eyebrow">WRITE CODE • RUN IT • LEARN</p>
+          <h2 id="playground-heading">JavaScript practice lab</h2>
+          <p>Try small JavaScript experiments. Your code runs in an isolated browser worker, not in the notebook page.</p>
+        </div>
+        <label for="playground-code">Your JavaScript</label>
+        <textarea id="playground-code" class="playground-code" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off">const learner = "Amina";
+const completed = 3;
+
+console.log("Hello, " + learner + "!");
+console.log("Lessons completed:", completed);</textarea>
+        <div class="playground-actions">
+          <button class="button button-primary" id="run-code" type="button">Run code</button>
+          <button class="button" id="reset-code" type="button">Reset example</button>
+        </div>
+        <div class="playground-output-wrap">
+          <div class="playground-output-heading"><strong>Output</strong><button class="output-clear" id="clear-output" type="button">Clear</button></div>
+          <pre id="playground-output" class="playground-output" role="status" aria-live="polite">Your output will appear here.</pre>
+        </div>
+        <p class="playground-hint">Tip: use <code>console.log()</code> to display values. Each run has a short time limit. Do not paste passwords, API keys, or other secrets into practice code.</p>
+        <iframe id="playground-runner" title="Isolated JavaScript runner" sandbox="allow-scripts" class="playground-runner" aria-hidden="true" tabindex="-1"></iframe>
+      </section>
       <section class="quiz-panel" aria-labelledby="quiz-heading">
         <div class="quiz-intro"><p class="eyebrow">PRACTISE WHAT YOU LEARNED</p><h2 id="quiz-heading">Knowledge check</h2><p>Answer five questions to test your understanding. You can try again as often as you like.</p></div>
         <form id="knowledge-quiz">
