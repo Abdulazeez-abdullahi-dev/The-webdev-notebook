@@ -492,7 +492,7 @@ if (yearElement) {
   yearElement.textContent = String(new Date().getFullYear());
 }`,
 explain:[
-:"use strict" enables stricter JavaScript parsing and catches some common mistakes.",
+"use strict" enables stricter JavaScript parsing and catches some common mistakes.",
 :"querySelector finds the first matching element. The null checks mean the script will not throw if the menu markup is removed or changed.",
 :"closeMenu is a small reusable function so all close paths update both the visual class and aria-expanded state.",
 :"aria-expanded communicates the menu state to assistive technology. It must always match what is actually visible.",
