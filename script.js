@@ -200,9 +200,9 @@ for (const link of sectionLinks) {
 function syncView() {
   const id = location.hash.slice(1);
   if (!id || id === 'guide') showView('guide');
-  else if (id === 'my-notes') showView(id);
+  else if (id === 'my-notes' || id === 'how-to-build') showView(id);
 }
-showView(location.hash === '#my-notes' ? 'my-notes' : 'guide');
+showView(location.hash === '#my-notes' ? 'my-notes' : location.hash === '#how-to-build' ? 'how-to-build' : 'guide');
 window.addEventListener('hashchange', syncView);
 window.addEventListener('popstate', syncView);
 
