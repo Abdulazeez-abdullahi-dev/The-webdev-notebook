@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A 25-chapter practical web development guide and a personal notebook that lives in your browser.">
+  <meta name="description" content="A 30-chapter practical web development guide and a personal notebook that lives in your browser.">
   <title>Fieldnotes — The web dev notebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
     <section id="guide" aria-labelledby="guide-heading">
       <div class="section-heading">
         <div><h2 id="guide-heading">Build guide</h2><p>From an empty folder to a deployed app.</p></div>
-        <span class="badge">25 CHAPTERS</span>
+        <span class="badge">30 CHAPTERS</span>
       </div>
       <div class="progress-panel" aria-labelledby="progress-heading">
         <div class="progress-copy">
@@ -307,6 +307,115 @@ git push -u origin feature/product-search</code></pre>
           <p>If you cannot explain an answer simply, revisit the lesson and build a tiny example. Save your answers in My notes so you can track your progress.</p>
         </div><button class="chapter-toggle" type="button" data-chapter-toggle="25" aria-pressed="false">Mark complete</button></article>
       </div>
+
+        <article class="note" data-chapter="26"><span class="chapter" aria-hidden="true">26</span><div>
+          <h2>Database design, relationships, and normalization</h2>
+          <p>Good database design starts with the real things your app must remember. Identify entities such as products, locations, users, and stock movements. Give each entity a stable primary key, then connect related records with foreign keys.</p>
+          <pre tabindex="0" role="region" aria-label="Relational tables for an inventory app"><code>CREATE TABLE locations (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL UNIQUE
+);
+
+CREATE TABLE stock_movements (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  product_id bigint NOT NULL REFERENCES products(id),
+  location_id bigint NOT NULL REFERENCES locations(id),
+  quantity_delta integer NOT NULL,
+  created_at timestamptz NOT NULL DEFAULT now()
+);</code></pre>
+          <p>Keep one fact in one appropriate place. Normalization reduces duplicated data and update mistakes; indexes help frequent lookups but add write and storage costs. Use transactions when several changes must succeed or fail together. Practise drawing an entity-relationship diagram before writing SQL.</p>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="26" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="27"><span class="chapter" aria-hidden="true">27</span><div>
+          <h2>Authentication, roles, and permission checks</h2>
+          <p>Authentication establishes the user's identity. Authorization decides whether that user may perform a particular action on a particular resource. A signed-in user is not automatically allowed to read every record or change every setting.</p>
+          <p>Define roles and permissions from real tasks: for example, an inventory clerk may record a stock movement while a manager may also approve adjustments. Enforce access rules on the server or database for every request; hiding a button in the browser is only a user-interface choice, not security.</p>
+          <pre tabindex="0" role="region" aria-label="Server-side authorization example"><code>async function updateProduct(request, user) {
+  if (!user || !user.permissions.includes("product:update")) {
+    throw new Error("Forbidden");
+  }
+
+  const input = validateProduct(await request.json());
+  return saveProduct(input);
+}</code></pre>
+          <p>Use secure password hashing, protected sessions, least privilege, and audit logs for sensitive changes. Test both allowed and denied actions, including attempts to access another user's records by changing an ID.</p>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="27" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="28"><span class="chapter" aria-hidden="true">28</span><div>
+          <h2>Testing strategy and systematic debugging</h2>
+          <p>Testing gives you evidence that your code behaves as expected. Unit tests cover small functions, integration tests cover connected modules or services, and end-to-end tests cover important user journeys in a real browser.</p>
+          <pre tabindex="0" role="region" aria-label="Unit test example"><code>function canIssue(requested, available) {
+  return Number.isFinite(requested) &&
+    requested > 0 &&
+    requested <= available;
+}
+
+console.assert(canIssue(3, 5) === true);
+console.assert(canIssue(6, 5) === false);
+console.assert(canIssue(-1, 5) === false);</code></pre>
+          <p>For each feature, test a normal case, boundary values, invalid input, and failure conditions. When a bug appears, reproduce it, read the exact error, isolate the smallest failing case, inspect inputs and outputs, fix the cause, then add a regression test. Avoid changing several unrelated things at once.</p>
+          <p>For an inventory workflow, test zero and negative quantities, insufficient stock, duplicate submissions, missing products, and network failures.</p>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="28" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="29"><span class="chapter" aria-hidden="true">29</span><div>
+          <h2>Responsive design and web accessibility</h2>
+          <p>Responsive design lets a page adapt to narrow phones, tablets, and wide screens. Start with a readable single-column layout, use flexible widths and CSS Grid or Flexbox, and add breakpoints only when the content needs them.</p>
+          <pre tabindex="0" role="region" aria-label="Responsive CSS example"><code>.page-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .page-layout {
+    grid-template-columns: 15rem minmax(0, 1fr);
+  }
+}</code></pre>
+          <p>Accessibility means people can use the interface with different abilities and input methods. Use semantic headings, real buttons and labels, keyboard-operable controls, visible focus, sufficient contrast, meaningful link text, and useful alternative text for informative images.</p>
+          <p>Test by resizing the browser, zooming in, navigating with Tab and Enter, and checking that forms announce errors clearly. Never rely on colour alone to communicate status.</p>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="29" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="30"><span class="chapter" aria-hidden="true">30</span><div>
+          <h2>Software architecture and maintainable applications</h2>
+          <p>Architecture is how an application divides responsibilities and how its parts communicate. Keep presentation, business rules, and data access understandable and appropriately separated. A small app does not need a complicated architecture; introduce structure when it solves a real problem.</p>
+          <p>For example, a stock issue flow can validate the request, check permissions, apply the stock movement in a transaction, and return a clear result. Keep business rules such as “cannot issue more than available stock” out of visual components so they can be tested and reused.</p>
+          <ul>
+            <li><strong>Consistency:</strong> use shared naming, formatting, and error-handling conventions.</li>
+            <li><strong>Boundaries:</strong> define what each module owns and what it exposes.</li>
+            <li><strong>Reliability:</strong> handle retries, duplicate requests, and partial failures deliberately.</li>
+            <li><strong>Maintainability:</strong> prefer clear code and useful tests over clever abstractions.</li>
+          </ul>
+          <p>Before adding a framework or service, explain the problem it solves, its operational cost, and how you would test and maintain it.</p>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="30" aria-pressed="false">Mark complete</button></article>
+      <section class="quiz-panel" aria-labelledby="quiz-heading">
+        <div class="quiz-intro"><p class="eyebrow">PRACTISE WHAT YOU LEARNED</p><h2 id="quiz-heading">Knowledge check</h2><p>Answer five questions to test your understanding. You can try again as often as you like.</p></div>
+        <form id="knowledge-quiz">
+          <fieldset class="quiz-question"><legend>1. What is the main purpose of a foreign key?</legend>
+            <label><input type="radio" name="q1" value="a" required> To make a column display faster</label>
+            <label><input type="radio" name="q1" value="b"> To link a record to a related record in another table</label>
+            <label><input type="radio" name="q1" value="c"> To encrypt a database row</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>2. Where should authorization be enforced?</legend>
+            <label><input type="radio" name="q2" value="a" required> Only by hiding buttons in the frontend</label>
+            <label><input type="radio" name="q2" value="b"> Only in the page stylesheet</label>
+            <label><input type="radio" name="q2" value="c"> On the server or trusted data layer for every protected action</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>3. What should you do first when investigating a bug?</legend>
+            <label><input type="radio" name="q3" value="a" required> Reproduce the problem and inspect the error</label>
+            <label><input type="radio" name="q3" value="b"> Rewrite the entire application</label>
+            <label><input type="radio" name="q3" value="c"> Delete the failing feature</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>4. Which is an accessibility best practice?</legend>
+            <label><input type="radio" name="q4" value="a" required> Use colour as the only way to show errors</label>
+            <label><input type="radio" name="q4" value="b"> Make controls keyboard-operable with visible focus</label>
+            <label><input type="radio" name="q4" value="c"> Remove labels to keep forms minimal</label>
+          </fieldset>
+          <fieldset class="quiz-question"><legend>5. What is a good reason to introduce a new architecture layer?</legend>
+            <label><input type="radio" name="q5" value="a" required> Every project must have as many layers as possible</label>
+            <label><input type="radio" name="q5" value="b"> It makes the code look more advanced</label>
+            <label><input type="radio" name="q5" value="c"> It separates a real responsibility and improves testing or maintenance</label>
+          </fieldset>
+          <div class="actions"><button class="button button-primary" type="submit">Check my answers</button><button class="button" id="reset-quiz" type="reset">Try again</button></div>
+          <p id="quiz-result" class="quiz-result" role="status" aria-live="polite"></p>
+          <ol id="quiz-feedback" class="quiz-feedback" hidden></ol>
+        </form>
+      </section>
     </section>
 
     <section id="my-notes" aria-labelledby="my-notes-heading">
