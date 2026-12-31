@@ -264,12 +264,12 @@ function renderProgress() {
   const count = completedChapters.size;
   const percent = totalChapters ? Math.round((count / totalChapters) * 100) : 0;
   const nextCard = chapterCards.find((card) => !completedChapters.has(Number(card.dataset.chapter)));
-  progressSummary.textContent = `${count} of ${totalChapters} chapters completed`;
+  progressSummary.textContent = `${count} of ${totalChapters} lessons completed`;
   progressPercent.textContent = `${percent}%`;
   progressBar.setAttribute('aria-valuenow', String(count));
   progressBar.setAttribute('aria-valuemax', String(totalChapters));
   progressFill.style.width = `${percent}%`;
-  progressNext.textContent = nextCard ? `Next: chapter ${nextCard.dataset.chapter} — ${nextCard.querySelector('h2').textContent}` : 'All chapters completed. Excellent work!';
+  progressNext.textContent = nextCard ? `Next: lesson ${nextCard.dataset.chapter} — ${nextCard.querySelector('h2').textContent}` : 'All chapters completed. Excellent work!';
   continueButton.textContent = nextCard ? (count ? 'Continue learning' : 'Start learning') : 'Review chapters';
   for (const card of chapterCards) {
     const number = Number(card.dataset.chapter);
