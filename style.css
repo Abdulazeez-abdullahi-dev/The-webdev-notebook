@@ -530,3 +530,64 @@ input, textarea { min-width: 0; max-width: 100%; }
   .lesson-checkpoint { grid-column: 2; padding: .7rem; }
   .checkpoint-question label { font-size: .84rem; }
 }
+
+
+/* How to Build: project-based learning library */
+.build-section-heading { align-items: flex-start; }
+.build-section-heading .eyebrow { margin-bottom: .45rem; }
+.build-intro { margin: 1rem 0 1.25rem; padding: clamp(1rem, 3vw, 1.5rem); }
+.build-intro h3 { margin-top: 0; }
+.build-intro ol { padding-left: 1.3rem; }
+.build-intro li { margin: .45rem 0; line-height: 1.6; }
+.build-overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 1rem 0 1.5rem; }
+.build-stat { border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); padding: .9rem; min-width: 0; }
+.build-stat strong { display: block; font-size: 1.35rem; color: var(--accent); }
+.build-stat span { color: var(--muted); font-size: .78rem; }
+.build-project-list { display: grid; gap: 1rem; }
+.build-project { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.build-project-header { padding: clamp(1rem, 3vw, 1.4rem); background: var(--tint); border-bottom: 1px solid var(--line); }
+.build-project-kicker { margin: 0 0 .4rem; color: var(--accent); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.build-project-header h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.35rem, 4vw, 1.8rem); }
+.build-project-header p { max-width: 65ch; margin: .55rem 0 0; color: var(--muted); line-height: 1.65; }
+.build-project-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .8rem; }
+.build-chip { display: inline-flex; max-width: 100%; padding: .28rem .55rem; border: 1px solid var(--line); border-radius: var(--radius-pill); color: var(--muted); font-size: .72rem; overflow-wrap: anywhere; }
+.build-project-summary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; padding: 1rem clamp(1rem, 3vw, 1.4rem); }
+.build-project-summary h4 { margin: 0 0 .35rem; font-size: .82rem; }
+.build-project-summary p, .build-project-summary ul { margin: 0; color: var(--muted); font-size: .83rem; line-height: 1.6; }
+.build-project-summary ul { padding-left: 1.1rem; }
+.build-progress { padding: 0 clamp(1rem, 3vw, 1.4rem) 1rem; }
+.build-progress-row { display: flex; justify-content: space-between; gap: .75rem; font-size: .78rem; color: var(--muted); }
+.build-progress-track { height: .45rem; margin-top: .4rem; background: var(--line); border-radius: var(--radius-pill); overflow: hidden; }
+.build-progress-fill { display: block; width: 0; height: 100%; background: var(--accent); transition: width .2s ease; }
+.build-phases { padding: 0 clamp(.75rem, 2.5vw, 1.25rem) 1rem; }
+.build-phase { border-top: 1px solid var(--line); padding: .2rem 0; }
+.build-phase summary { display: flex; align-items: flex-start; gap: .7rem; padding: .8rem .25rem; cursor: pointer; list-style: none; font-weight: 700; line-height: 1.45; }
+.build-phase summary::-webkit-details-marker { display: none; }
+.build-phase summary::before { content: '+'; flex: 0 0 1.35rem; width: 1.35rem; height: 1.35rem; display: grid; place-items: center; border: 1px solid var(--control-line); border-radius: 50%; font-size: 1rem; line-height: 1; }
+.build-phase[open] summary::before { content: '−'; background: var(--tint); }
+.build-phase-title { flex: 1; min-width: 0; }
+.build-phase-title small { display: block; margin-top: .18rem; color: var(--muted); font-size: .72rem; font-weight: 500; }
+.build-phase-body { padding: 0 .25rem 1rem 2.3rem; min-width: 0; }
+.build-phase-body h5 { margin: .85rem 0 .35rem; font-size: .83rem; }
+.build-phase-body p, .build-phase-body li { font-size: .84rem; line-height: 1.65; overflow-wrap: anywhere; }
+.build-phase-body ul, .build-phase-body ol { padding-left: 1.2rem; }
+.build-phase-body pre { max-width: 100%; overflow-x: auto; padding: .85rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--page); color: var(--ink); font-size: .76rem; line-height: 1.6; white-space: pre; }
+.build-phase-body code { font-family: var(--mono); }
+.build-phase-check { display: flex; align-items: flex-start; gap: .55rem; margin-top: .9rem; padding: .7rem; border: 1px solid var(--line); border-radius: var(--radius-sm); font-size: .82rem; line-height: 1.5; }
+.build-phase-check input { flex: 0 0 auto; width: 1.1rem; height: 1.1rem; margin-top: .1rem; accent-color: var(--accent); }
+.build-quality { margin: .8rem clamp(1rem, 3vw, 1.4rem) 1.2rem; padding: .9rem; border: 1px dashed var(--control-line); border-radius: var(--radius-md); }
+.build-quality h4 { margin: 0 0 .45rem; font-size: .85rem; }
+.build-quality ul { margin: 0; padding-left: 1.2rem; }
+.build-quality li { margin: .3rem 0; color: var(--muted); font-size: .8rem; line-height: 1.55; }
+.build-reset { margin: 0 clamp(1rem, 3vw, 1.4rem) 1.2rem; }
+.build-reset button { min-height: 2.5rem; padding: .45rem .75rem; border: 1px solid var(--control-line); border-radius: var(--radius-sm); background: transparent; color: var(--ink); font: inherit; font-size: .78rem; }
+.build-project button:focus-visible, .build-project summary:focus-visible, .build-phase-check input:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 38rem) {
+ .build-overview { grid-template-columns: 1fr; gap: .5rem; }
+ .build-stat { display: flex; align-items: baseline; justify-content: space-between; gap: .7rem; }
+ .build-stat strong { font-size: 1.15rem; }
+ .build-project-summary { grid-template-columns: 1fr; }
+ .build-phase-body { padding-left: .4rem; }
+ .build-project-header h3 { overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) { .build-progress-fill { transition: none; } }
