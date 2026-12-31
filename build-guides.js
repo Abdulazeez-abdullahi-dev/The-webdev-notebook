@@ -148,7 +148,7 @@ if(list&&overview){
  projects.forEach(project=>list.append(renderProject(project)));
  const stats=[el("div","build-stat"),el("div","build-stat"),el("div","build-stat")];
  stats[0].append(el("strong","","6"),el("span","","Complete project walkthroughs"));
- stats[1].append(el("strong","","48"),el("span","","Guided build phases"));
+ stats[1].append(el("strong","","42"),el("span","","Guided build phases"));
  stats[2].append(el("strong","","7"),el("span","","Professional workflow steps per project"));
  stats.forEach(stat=>overview.append(stat));
  function updateProjectProgress(){
