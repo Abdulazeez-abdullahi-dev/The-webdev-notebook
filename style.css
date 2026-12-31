@@ -176,3 +176,22 @@ textarea { resize: vertical; }
   .section-heading { break-after: avoid; }
   .git-note pre { overflow: visible; white-space: pre-wrap; overflow-wrap: anywhere; }
 }
+
+/* Learning progress */
+.progress-panel { margin-bottom: var(--space-4); padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); }
+.progress-copy, .progress-footer { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.progress-copy h3 { color: var(--accent); font: 600 1.12rem/1.25 var(--serif); }
+.progress-copy p, .progress-storage { margin-top: var(--space-1); color: var(--muted); font-size: .82rem; }
+.progress-copy strong { color: var(--accent); font: 600 1.4rem/1 var(--mono); }
+.progress-track { height: .65rem; margin-block: var(--space-3); overflow: hidden; border-radius: var(--radius-pill); background: var(--tint); }
+.progress-track span { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--accent); transition: width .2s ease; }
+.progress-footer { flex-wrap: wrap; }
+.progress-footer > span { color: var(--muted); font-size: .84rem; }
+.progress-storage { margin-top: var(--space-2); }
+.chapter-toggle { justify-self: start; margin-left: 2.75rem; padding: .35rem .7rem; border: 1px solid var(--control-line); border-radius: var(--radius-pill); background: var(--surface); color: var(--accent); font-size: .78rem; font-weight: 700; }
+.chapter-toggle:hover { background: var(--tint); }
+.note.is-complete { border-color: var(--accent); }
+.note.is-complete .chapter { background: var(--accent); color: var(--on-accent); }
+.chapter-toggle[aria-pressed="true"] { background: var(--tint); }
+@media (prefers-reduced-motion: reduce) { .progress-track span { transition: none; } }
+@media print { .progress-panel, .chapter-toggle { display: none; } }
