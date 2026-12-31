@@ -66,53 +66,62 @@
         <div><h2 id="guide-heading">Build guide</h2><p>From an empty folder to a deployed app.</p></div>
         <span class="badge">25 CHAPTERS</span>
       </div>
+      <div class="progress-panel" aria-labelledby="progress-heading">
+        <div class="progress-copy">
+          <div><h3 id="progress-heading">Your learning progress</h3><p id="progress-summary">0 of 25 chapters completed</p></div>
+          <strong id="progress-percent">0%</strong>
+        </div>
+        <div class="progress-track" role="progressbar" aria-label="Chapter completion" aria-valuemin="0" aria-valuemax="25" aria-valuenow="0" id="progress-bar"><span id="progress-fill"></span></div>
+        <div class="progress-footer"><span id="progress-next">Start with chapter 1</span><button class="button button-primary" id="continue-learning" type="button">Start learning</button></div>
+        <p class="progress-storage">Progress is saved in this browser.</p>
+      </div>
       <div class="guide-list">
-        <article class="note"><span class="chapter" aria-hidden="true">01</span><div>
+        <article class="note" data-chapter="1"><span class="chapter" aria-hidden="true">01</span><div>
           <h2>Setting up a project with Vite</h2>
           <p>Vite gives you a starting point and a local development server. With a supported version of Node.js installed, run <code>npm create vite@latest my-app -- --template react</code> to make a React project using JavaScript.</p>
           <p>Run <code>cd my-app</code>, then <code>npm install</code> and <code>npm run dev</code>. Open the local URL printed in your terminal.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">02</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="1" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="2"><span class="chapter" aria-hidden="true">02</span><div>
           <h2>Understanding the project structure</h2>
           <p><code>index.html</code> is the page Vite serves. Inside <code>src/</code>, <code>main.jsx</code> mounts React into that page and <code>App.jsx</code> holds the main component. <code>package.json</code> lists your dependencies and scripts, including <code>dev</code> and <code>build</code>.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">03</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="2" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="3"><span class="chapter" aria-hidden="true">03</span><div>
           <h2>Components and props</h2>
           <p>Components are reusable pieces of UI, usually written as JavaScript functions that return JSX. A parent passes inputs called props, as in <code>&lt;Greeting name="Sam" /&gt;</code>. The <code>Greeting</code> component can read <code>name</code> and display it without changing the prop.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">04</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="3" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="4"><span class="chapter" aria-hidden="true">04</span><div>
           <h2>Managing state with useState</h2>
           <p>State is a component’s memory. Import <code>useState</code> from <code>react</code>, then write <code>const [count, setCount] = useState(0)</code>. Call <code>setCount(previous =&gt; previous + 1)</code> to increment the count and tell React to render again.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">05</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="4" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="5"><span class="chapter" aria-hidden="true">05</span><div>
           <h2>Routing with React Router</h2>
           <p>Install the current React Router with <code>npm install react-router</code>. Wrap your app in <code>BrowserRouter</code> and use <code>Routes</code> and <code>Route</code> to map URLs to components. Use <code>Link</code> for navigation without reloading the whole page.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">06</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="5" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="6"><span class="chapter" aria-hidden="true">06</span><div>
           <h2>Styling with plain CSS and variables</h2>
           <p>Import a stylesheet like <code>./index.css</code> from <code>main.jsx</code>. Set reusable values on <code>:root</code>, such as <code>--accent: #315b48;</code>, then use <code>color: var(--accent);</code> where you want that color. In JSX, apply CSS classes with <code>className</code>.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">07</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="6" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="7"><span class="chapter" aria-hidden="true">07</span><div>
           <h2>Creating a Supabase project and table</h2>
           <p>In the Supabase dashboard, create a project and use the Table Editor to create a <code>notes</code> table. Start with an <code>id</code> primary key, a <code>title</code> text column, and a <code>created_at</code> timestamp with a default of <code>now()</code>.</p>
           <p>Enable Row Level Security. For private notes, add a <code>user_id</code> column and policies that let authenticated users access only their own rows.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">08</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="7" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="8"><span class="chapter" aria-hidden="true">08</span><div>
           <h2>Fetching data with useEffect</h2>
           <p>Install the client with <code>npm install @supabase/supabase-js</code> and initialize it with <code>createClient</code>. Inside <code>useEffect</code>, call an async function that awaits <code>supabase.from('notes').select('*')</code>. Show a loading state, handle <code>error</code>, and store successful results in state.</p>
           <p>List any reactive values the effect reads as dependencies, and ignore stale results if the component unmounts or those values change.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">09</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="8" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="9"><span class="chapter" aria-hidden="true">09</span><div>
           <h2>Creating, updating, and deleting data</h2>
           <p>On <code>supabase.from('notes')</code>, use <code>.insert({ title })</code> to add a row, <code>.update({ title }).eq('id', id)</code> to change one, and <code>.delete().eq('id', id)</code> to remove one. Include any other required fields, and always filter updates and deletes to the intended row.</p>
           <p>Check the returned <code>error</code> and refresh the displayed notes after a successful change.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">10</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="9" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="10"><span class="chapter" aria-hidden="true">10</span><div>
           <h2>Environment variables and deploying</h2>
           <p>Put <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> in <code>.env.local</code> and read them with <code>import.meta.env</code>. Values with the <code>VITE_</code> prefix are public in the built app. Never put a secret or service-role key there.</p>
           <p>Set those variables on your host, run <code>npm run build</code>, and deploy <code>dist/</code>. Configure the host to serve <code>index.html</code> for client-side routes so direct visits and refreshes work.</p>
-        </div></article>
-        <article class="note git-note"><span class="chapter" aria-hidden="true">11</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="10" aria-pressed="false">Mark complete</button></article>
+        <article class="note git-note" data-chapter="11"><span class="chapter" aria-hidden="true">11</span><div>
           <h2>Saving your work with Git and pushing to GitHub</h2>
           <p>A commit is a snapshot of the changes you’ve staged, saved in your local Git history with a message. Keep each commit focused on one change so it’s easier to review, track down a bug, or undo that change later.</p>
           <h3>First-time setup</h3>
@@ -131,9 +140,9 @@
  git add .
  git commit -m "message"
  git push</code></pre>
-        </div></article>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="11" aria-pressed="false">Mark complete</button></article>
       
-        <article class="note"><span class="chapter" aria-hidden="true">12</span><div>
+        <article class="note" data-chapter="12"><span class="chapter" aria-hidden="true">12</span><div>
           <h2>JavaScript foundations: values, variables, and functions</h2>
           <p>JavaScript makes a page interactive. Store information with <code>const</code> when a variable will not be reassigned and <code>let</code> when it will. Common values include strings, numbers, booleans, <code>null</code>, and <code>undefined</code>.</p>
           <pre tabindex="0" role="region" aria-label="JavaScript variables and function"><code>const learner = "Amina";
@@ -146,8 +155,8 @@ function greet(name) {
 lessonsCompleted += 1;
 console.log(greet(learner));</code></pre>
           <p>A function groups reusable instructions. Give it inputs (parameters), return a result when needed, and use clear names. Practise by writing functions that calculate a total, convert Celsius to Fahrenheit, and check whether a number is even.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">13</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="12" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="13"><span class="chapter" aria-hidden="true">13</span><div>
           <h2>Arrays, objects, and modern JavaScript</h2>
           <p>Arrays hold ordered collections; objects describe things with named properties. Use <code>map</code> to transform items, <code>filter</code> to select items, and <code>find</code> to get the first match.</p>
           <pre tabindex="0" role="region" aria-label="Arrays and objects example"><code>const products = [
@@ -161,8 +170,8 @@ const affordable = products.filter(product => product.price < 10);
 const { name, price } = products[0];
 const updated = [...products, { name: "Ruler", price: 5 }];</code></pre>
           <p>Learn destructuring, spread syntax, template literals, optional chaining (<code>?.</code>), and nullish coalescing (<code>??</code>). Practise by calculating the total value of a shopping basket.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">14</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="13" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="14"><span class="chapter" aria-hidden="true">14</span><div>
           <h2>The DOM, events, and forms</h2>
           <p>The Document Object Model (DOM) is the browser's object representation of a page. Select elements with <code>querySelector</code>, update text with <code>textContent</code>, and listen for user actions with <code>addEventListener</code>.</p>
           <pre tabindex="0" role="region" aria-label="DOM event example"><code>const button = document.querySelector("#add");
@@ -172,8 +181,8 @@ button.addEventListener("click", () => {
   output.textContent = "You clicked the button!";
 });</code></pre>
           <p>For forms, listen for the <code>submit</code> event and call <code>event.preventDefault()</code> when handling submission in JavaScript. Read values from form controls, validate them, and show helpful feedback. Build a small task list with an add form.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">15</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="14" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="15"><span class="chapter" aria-hidden="true">15</span><div>
           <h2>Asynchronous JavaScript, promises, and fetch</h2>
           <p>Network requests take time, so JavaScript handles them asynchronously. A Promise represents a result that may be available later. Use <code>async</code>/<code>await</code> to write asynchronous code clearly, and handle failures with <code>try</code>/<code>catch</code>.</p>
           <pre tabindex="0" role="region" aria-label="Fetch API example"><code>async function loadUsers() {
@@ -189,8 +198,8 @@ button.addEventListener("click", () => {
   }
 }</code></pre>
           <p>Remember that <code>fetch</code> does not reject for HTTP errors such as 404, so check <code>response.ok</code>. Practise by fetching data from a public test API and displaying loading, success, empty, and error states.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">16</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="15" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="16"><span class="chapter" aria-hidden="true">16</span><div>
           <h2>React beyond your first component</h2>
           <p>Break interfaces into small components with clear responsibilities. Use props to pass data down and state to hold information that changes. Keep components pure where possible and use stable IDs as list keys.</p>
           <pre tabindex="0" role="region" aria-label="React list component"><code>function ProductList({ products }) {
@@ -205,14 +214,14 @@ button.addEventListener("click", () => {
   );
 }</code></pre>
           <p>Learn controlled inputs, lifting state to a shared parent, conditional rendering, and composing components. Hooks such as <code>useState</code> and <code>useEffect</code> must be called at the top level of React components or custom hooks. Build a searchable product list with a form.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">17</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="16" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="17"><span class="chapter" aria-hidden="true">17</span><div>
           <h2>HTTP, REST APIs, and JSON</h2>
           <p>HTTP is the request-and-response protocol used by browsers and servers. Common methods include <code>GET</code> to read, <code>POST</code> to create, <code>PATCH</code> to partially update, <code>PUT</code> to replace, and <code>DELETE</code> to remove resources.</p>
           <p>REST is a style for designing resource-oriented APIs. JSON is a text format commonly used to exchange structured data. Learn status-code families: 2xx success, 3xx redirection, 4xx client errors, and 5xx server errors.</p>
           <p>Practise by documenting endpoints for a simple inventory app: list products, get one product, create a product, update its quantity, and delete it. Include request bodies, response examples, and possible errors.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">18</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="17" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="18"><span class="chapter" aria-hidden="true">18</span><div>
           <h2>Node.js and Express fundamentals</h2>
           <p>Node.js lets JavaScript run outside the browser. Express is a web framework for defining routes and middleware. Create a project, install Express, and start with a small server.</p>
           <pre tabindex="0" role="region" aria-label="Express server example"><code>import express from "express";
@@ -228,8 +237,8 @@ app.listen(3000, () => {
   console.log("Server listening on port 3000");
 });</code></pre>
           <p>Understand request parameters, query strings, request bodies, response status codes, middleware order, and centralized error handling. Validate incoming data and never trust client input. Build CRUD routes for products before connecting a database.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">19</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="18" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="19"><span class="chapter" aria-hidden="true">19</span><div>
           <h2>PostgreSQL and relational database basics</h2>
           <p>A relational database stores data in tables. Rows represent records and columns represent attributes. A primary key identifies a row; a foreign key links related records. Use constraints to protect data integrity.</p>
           <pre tabindex="0" role="region" aria-label="SQL table and query example"><code>CREATE TABLE products (
@@ -243,14 +252,14 @@ FROM products
 WHERE quantity < 10
 ORDER BY name;</code></pre>
           <p>Practise <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>, joins, indexes, and transactions. Learn why parameterized queries matter and avoid building SQL by concatenating untrusted input.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">20</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="19" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="20"><span class="chapter" aria-hidden="true">20</span><div>
           <h2>Authentication, authorization, and web security</h2>
           <p>Authentication answers “Who are you?” Authorization answers “What are you allowed to do?” Protect private routes on the server, validate every request, and apply least-privilege access rules.</p>
           <p>Never store plain-text passwords. Use a trusted password-hashing algorithm such as Argon2id or bcrypt. Understand secure session cookies, CSRF protections where relevant, and safe token handling. Do not place private API keys or service-role credentials in frontend code.</p>
           <p>Study common risks such as cross-site scripting (XSS), SQL injection, broken access control, and exposed secrets. Practise by reviewing your own app's inputs, permissions, dependencies, and deployment settings.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">21</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="20" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="21"><span class="chapter" aria-hidden="true">21</span><div>
           <h2>Git branches, pull requests, and collaboration</h2>
           <p>A branch lets you work on a change without directly changing the main line of development. Create a focused branch, commit related changes, push it, and open a pull request for review.</p>
           <pre tabindex="0" role="region" aria-label="Git branch workflow"><code>git switch -c feature/product-search
@@ -259,20 +268,20 @@ git add .
 git commit -m "Add product search"
 git push -u origin feature/product-search</code></pre>
           <p>Learn how to review diffs, respond to feedback, merge a pull request, and resolve conflicts. Pull the latest main branch before starting new work. Never commit passwords, API keys, or local environment files.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">22</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="21" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="22"><span class="chapter" aria-hidden="true">22</span><div>
           <h2>Debugging, testing, and code quality</h2>
           <p>Debug systematically: reproduce the issue, read the error, isolate the smallest failing case, inspect values, and verify the fix. Use browser developer tools, breakpoints, and network inspection rather than guessing.</p>
           <p>Unit tests check small functions; integration tests check collaborating parts; end-to-end tests exercise complete user flows. Test normal cases, edge cases, invalid input, and failure paths. Keep functions focused and name variables clearly.</p>
           <p>For practice, write tests for a quantity validator: reject negative values, reject non-numbers, accept zero only if the business rule allows it, and prevent issuing more than available stock.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">23</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="22" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="23"><span class="chapter" aria-hidden="true">23</span><div>
           <h2>Deployment, environment variables, and domains</h2>
           <p>Deployment makes your app available to users. A static frontend can be hosted on a static hosting platform; a backend needs a runtime or serverless environment. Configure build commands and output folders for your chosen stack.</p>
           <p>Environment variables separate configuration from source code. Frontend variables are often bundled into public files, so treat them as public. Keep server secrets in the hosting provider's secret settings, not in Git or browser code.</p>
           <p>Learn DNS records such as A, AAAA, CNAME, and TXT; configure HTTPS; check build logs; and test direct navigation, refreshes, forms, and API calls after release. Keep a rollback plan.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">24</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="23" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="24"><span class="chapter" aria-hidden="true">24</span><div>
           <h2>Portfolio projects that prove your skills</h2>
           <p>Build projects that solve a clear problem and demonstrate complete workflows. Start small, write down the user stories, sketch the screens, design the data model, then build and test one feature at a time.</p>
           <ul>
@@ -282,8 +291,8 @@ git push -u origin feature/product-search</code></pre>
             <li><strong>Small SaaS app:</strong> authentication, user-specific data, role checks, and clear onboarding.</li>
           </ul>
           <p>For every project, include a useful README, screenshots, setup instructions, a live demo when possible, and a short explanation of the decisions you made.</p>
-        </div></article>
-        <article class="note"><span class="chapter" aria-hidden="true">25</span><div>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="24" aria-pressed="false">Mark complete</button></article>
+        <article class="note" data-chapter="25"><span class="chapter" aria-hidden="true">25</span><div>
           <h2>A practical study routine and knowledge checks</h2>
           <p>Consistency matters more than marathon sessions. Choose one small learning goal, read or watch a focused lesson, write code yourself, and finish by explaining what you learned in your own words.</p>
           <p>Use this repeatable session: review yesterday's notes; learn one concept; follow an example; close the reference and rebuild it from memory; solve a small exercise; record what confused you and what to revisit.</p>
@@ -296,7 +305,7 @@ git push -u origin feature/product-search</code></pre>
             <li>How would you investigate a failed API request?</li>
           </ul>
           <p>If you cannot explain an answer simply, revisit the lesson and build a tiny example. Save your answers in My notes so you can track your progress.</p>
-        </div></article>
+        </div><button class="chapter-toggle" type="button" data-chapter-toggle="25" aria-pressed="false">Mark complete</button></article>
       </div>
     </section>
 
