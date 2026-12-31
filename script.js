@@ -304,3 +304,38 @@ continueButton.addEventListener('click', () => {
 });
 
 renderProgress();
+
+
+// Five-question knowledge check with feedback for each answer.
+const quizForm = document.querySelector('#knowledge-quiz');
+const quizResult = document.querySelector('#quiz-result');
+const quizFeedback = document.querySelector('#quiz-feedback');
+const quizAnswers = {
+  q1: { answer: 'b', explanation: 'A foreign key references a key in a related table and helps preserve referential integrity.' },
+  q2: { answer: 'c', explanation: 'Protected actions must be checked in a trusted server or data layer. Frontend visibility is not security.' },
+  q3: { answer: 'a', explanation: 'Reproducing the issue and reading the error gives you evidence before you change code.' },
+  q4: { answer: 'b', explanation: 'Keyboard support and visible focus help people navigate without a mouse.' },
+  q5: { answer: 'c', explanation: 'Add structure when it separates a genuine responsibility and makes the app easier to test or maintain.' }
+};
+
+quizForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const formData = new FormData(quizForm);
+  let score = 0;
+  const feedback = [];
+  for (const [name, item] of Object.entries(quizAnswers)) {
+    const correct = formData.get(name) === item.answer;
+    if (correct) score += 1;
+    feedback.push('<li><strong>' + (correct ? 'Correct.' : 'Review.') + '</strong> ' + item.explanation + '</li>');
+  }
+  quizResult.textContent = 'You scored ' + score + ' out of ' + Object.keys(quizAnswers).length + '. ' +
+    (score === 5 ? 'Excellent work!' : 'Review the explanations and try again.');
+  quizFeedback.innerHTML = feedback.join('');
+  quizFeedback.hidden = false;
+});
+
+document.querySelector('#reset-quiz').addEventListener('click', () => {
+  quizResult.textContent = '';
+  quizFeedback.hidden = true;
+  quizFeedback.replaceChildren();
+});
