@@ -339,3 +339,41 @@ document.querySelector('#reset-quiz').addEventListener('click', () => {
   quizFeedback.hidden = true;
   quizFeedback.replaceChildren();
 });
+
+ 
+// Sandboxed JavaScript practice lab. Learner code runs in a dedicated worker
+// inside an iframe that has scripts enabled but no same-origin access.
+const playgroundCode = document.querySelector('#playground-code');
+const playgroundOutput = document.querySelector('#playground-output');
+const playgroundFrame = document.querySelector('#playground-runner');
+const runCodeButton = document.querySelector('#run-code');
+const resetCodeButton = document.querySelector('#reset-code');
+const clearOutputButton = document.querySelector('#clear-output');
+const starterCode = playgroundCode ? playgroundCode.value : '';
+
+if (playgroundFrame && playgroundCode && playgroundOutput) {
+  playgroundFrame.srcdoc = "<!doctype html><html><head><meta charset=\"utf-8\"></head><body><script>\n\"use strict\";\nlet activeWorker = null;\nwindow.addEventListener(\"message\", (event) => {\n  if (event.source !== parent || !event.data || event.data.type !== \"RUN_NOTEBOOK_CODE\" || typeof event.data.code !== \"string\") return;\n  if (activeWorker) activeWorker.terminate();\n  const workerSource = `\n    self.onmessage = async (event) => {\n      const lines = [];\n      const safe = (value) => {\n        try { return typeof value === \"string\" ? value : JSON.stringify(value); }\n        catch { return String(value); }\n      };\n      const logger = {};\n      [\"log\", \"info\", \"warn\", \"error\"].forEach((level) => {\n        logger[level] = (...args) => lines.push((level === \"log\" ? \"\" : level.toUpperCase() + \": \") + args.map(safe).join(\" \"));\n      });\n      try {\n        await new Function(\"console\", event.data.code)(logger);\n      } catch (error) {\n        lines.push(\"Error: \" + (error && error.message ? error.message : String(error)));\n      }\n      self.postMessage({ type: \"NOTEBOOK_OUTPUT\", lines });\n    };\n  `;\n  const blobUrl = URL.createObjectURL(new Blob([workerSource], { type: \"text/javascript\" }));\n  activeWorker = new Worker(blobUrl);\n  URL.revokeObjectURL(blobUrl);\n  const worker = activeWorker;\n  const timeout = setTimeout(() => {\n    worker.terminate();\n    if (activeWorker === worker) activeWorker = null;\n    parent.postMessage({ type: \"NOTEBOOK_OUTPUT\", lines: [\"Stopped: execution exceeded 1.5 seconds.\"] }, \"*\");\n  }, 1500);\n  worker.onmessage = (message) => {\n    clearTimeout(timeout);\n    if (activeWorker === worker) activeWorker = null;\n    worker.terminate();\n    parent.postMessage(message.data, \"*\");\n  };\n  worker.onerror = (error) => {\n    clearTimeout(timeout);\n    if (activeWorker === worker) activeWorker = null;\n    worker.terminate();\n    parent.postMessage({ type: \"NOTEBOOK_OUTPUT\", lines: [\"Worker error: \" + error.message] }, \"*\");\n  };\n  worker.postMessage({ code: event.data.code });\n});\n</script></body></html>";
+  window.addEventListener('message', (event) => {
+    if (event.source !== playgroundFrame.contentWindow || !event.data ||
+        event.data.type !== 'NOTEBOOK_OUTPUT' || !Array.isArray(event.data.lines)) return;
+    playgroundOutput.textContent = event.data.lines.map((line) => String(line)).join('\n') || 'Code ran without console output.';
+    runCodeButton.disabled = false;
+    runCodeButton.textContent = 'Run code';
+  });
+  runCodeButton.addEventListener('click', () => {
+    playgroundOutput.textContent = 'Running…';
+    runCodeButton.disabled = true;
+    runCodeButton.textContent = 'Running…';
+    playgroundFrame.contentWindow.postMessage({ type: 'RUN_NOTEBOOK_CODE', code: playgroundCode.value }, '*');
+  });
+  resetCodeButton.addEventListener('click', () => {
+    playgroundCode.value = starterCode;
+    playgroundOutput.textContent = 'Example restored. Run the code to see its output.';
+    runCodeButton.disabled = false;
+    runCodeButton.textContent = 'Run code';
+    playgroundCode.focus();
+  });
+  clearOutputButton.addEventListener('click', () => {
+    playgroundOutput.textContent = 'Output cleared.';
+  });
+}
