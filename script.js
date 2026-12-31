@@ -226,3 +226,81 @@ themeToggle.addEventListener('click', () => {
     // Theme switching remains available for the current page.
   }
 });
+
+// Chapter completion is independent from personal notes and theme preferences.
+const PROGRESS_KEY = 'fieldnotes.progress.v1';
+const chapterCards = Array.from(document.querySelectorAll('[data-chapter]'));
+const chapterButtons = Array.from(document.querySelectorAll('[data-chapter-toggle]'));
+const progressSummary = document.querySelector('#progress-summary');
+const progressPercent = document.querySelector('#progress-percent');
+const progressBar = document.querySelector('#progress-bar');
+const progressFill = document.querySelector('#progress-fill');
+const progressNext = document.querySelector('#progress-next');
+const continueButton = document.querySelector('#continue-learning');
+const totalChapters = chapterCards.length;
+let completedChapters = loadProgress();
+
+function loadProgress() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '[]');
+    if (!Array.isArray(saved)) return new Set();
+    return new Set(saved.filter((value) => Number.isInteger(value) && value >= 1 && value <= totalChapters));
+  } catch {
+    return new Set();
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify([...completedChapters]));
+    return true;
+  } catch {
+    progressNext.textContent = 'Progress is available for this session but could not be saved.';
+    return false;
+  }
+}
+
+function renderProgress() {
+  const count = completedChapters.size;
+  const percent = totalChapters ? Math.round((count / totalChapters) * 100) : 0;
+  const nextCard = chapterCards.find((card) => !completedChapters.has(Number(card.dataset.chapter)));
+  progressSummary.textContent = `${count} of ${totalChapters} chapters completed`;
+  progressPercent.textContent = `${percent}%`;
+  progressBar.setAttribute('aria-valuenow', String(count));
+  progressBar.setAttribute('aria-valuemax', String(totalChapters));
+  progressFill.style.width = `${percent}%`;
+  progressNext.textContent = nextCard ? `Next: chapter ${nextCard.dataset.chapter} — ${nextCard.querySelector('h2').textContent}` : 'All chapters completed. Excellent work!';
+  continueButton.textContent = nextCard ? (count ? 'Continue learning' : 'Start learning') : 'Review chapters';
+  for (const card of chapterCards) {
+    const number = Number(card.dataset.chapter);
+    const done = completedChapters.has(number);
+    card.classList.toggle('is-complete', done);
+    const button = card.querySelector('[data-chapter-toggle]');
+    button.setAttribute('aria-pressed', String(done));
+    button.textContent = done ? 'Completed ✓' : 'Mark complete';
+  }
+}
+
+for (const button of chapterButtons) {
+  button.addEventListener('click', () => {
+    const number = Number(button.dataset.chapterToggle);
+    if (completedChapters.has(number)) completedChapters.delete(number);
+    else completedChapters.add(number);
+    saveProgress();
+    renderProgress();
+  });
+}
+
+continueButton.addEventListener('click', () => {
+  const nextCard = chapterCards.find((card) => !completedChapters.has(Number(card.dataset.chapter)));
+  const target = nextCard || chapterCards[0];
+  if (!target) return;
+  if (document.querySelector('#guide').hidden) {
+    showView('guide');
+    history.pushState(null, '', '#guide');
+  }
+  target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  target.querySelector('[data-chapter-toggle]').focus({ preventScroll: true });
+});
+
+renderProgress();
