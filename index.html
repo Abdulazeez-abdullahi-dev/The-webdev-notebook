@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A practical web development guide and a personal notebook that lives in your browser.">
+  <title>Fieldnotes — The web dev notebook</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a2 2 0 0 1-2-2V5a1 1 0 0 1 1-1Z"/><path d="M4 17a2 2 0 0 1 2-2h13M8 8h7m-7 3h4"/></svg></span>
+        <span>Fieldnotes<span class="brand-dot">.</span></span>
+      </a>
+      <div class="header-tools">
+        <span class="header-label">THE LEARNING NOTEBOOK</span>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme">
+          <svg class="moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.9 13.1A9 9 0 0 1 10.9 3.1a9 9 0 1 0 10 10Z"/></svg>
+          <svg class="sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19m0-14-1.5 1.5m-11 11L5 19"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell" id="main">
+    <div class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot"></span> LEARN BY BUILDING</p>
+        <h1>The web dev<br class="hero-break"> notebook<span class="brand-dot">.</span></h1>
+        <p class="hero-description">A practical guide to building your first web app, with a little space for what you learn along the way.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 264 230" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs><pattern id="paper-grid" width="16" height="16" patternUnits="userSpaceOnUse"><path d="M16 0H0v16" stroke="currentColor" stroke-opacity=".19" stroke-width="1"/></pattern><linearGradient id="grid-fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".31" stop-color="white"/><stop offset="1" stop-color="white"/></linearGradient><mask id="art-mask"><rect width="264" height="230" fill="url(#grid-fade)"/></mask></defs>
+          <rect width="264" height="230" fill="url(#paper-grid)" mask="url(#art-mask)"/>
+          <path d="M60 67v18m-9-9h18m136 70v22m-11-11h22M206 49v12m-6-6h12M65 161v10m-5-5h10" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+          <circle cx="82" cy="46" r="2" fill="currentColor" opacity=".55"/><circle cx="225" cy="103" r="2" fill="currentColor" opacity=".55"/><circle cx="190" cy="182" r="2" fill="currentColor" opacity=".55"/>
+          <g transform="rotate(12 135 116)" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="91" y="58" width="102" height="132" rx="10" class="art-shadow"/>
+            <path d="M98 178h85a9 9 0 0 1 9 9v-16H98z" class="art-pages"/>
+            <rect x="85" y="48" width="104" height="132" rx="9" class="art-cover"/>
+            <path d="M104 49v130" opacity=".6"/>
+            <path d="M92 68H80a4 4 0 0 0 0 8h5m7 18H80a4 4 0 0 0 0 8h5m7 18H80a4 4 0 0 0 0 8h5m7 18H80a4 4 0 0 0 0 8h5"/>
+            <rect x="114" y="79" width="63" height="50" rx="5" class="art-pages"/>
+            <path d="M135 97l-8 7 8 7m19-14 8 7-8 7m-7-19-6 24" stroke-width="2"/>
+            <path d="M121 145h38m-38 8h24" opacity=".65"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <nav class="section-nav" aria-label="Notebook sections">
+      <a href="#guide" data-view="guide" aria-current="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M12 6c-3-2-6-2-9-1v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1Zm0 0v14"/></svg> Build guide</a>
+      <a href="#my-notes" data-view="my-notes"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 8h8m-8 4h6"/></svg> My notes</a>
+    </nav>
+
+    <section id="guide" aria-labelledby="guide-heading">
+      <div class="section-heading">
+        <div><h2 id="guide-heading">Build guide</h2><p>From an empty folder to a deployed app.</p></div>
+        <span class="badge">11 CHAPTERS</span>
+      </div>
+      <div class="guide-list">
+        <article class="note"><span class="chapter" aria-hidden="true">01</span><div>
+          <h2>Setting up a project with Vite</h2>
+          <p>Vite gives you a starting point and a local development server. With a supported version of Node.js installed, run <code>npm create vite@latest my-app -- --template react</code> to make a React project using JavaScript.</p>
+          <p>Run <code>cd my-app</code>, then <code>npm install</code> and <code>npm run dev</code>. Open the local URL printed in your terminal.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">02</span><div>
+          <h2>Understanding the project structure</h2>
+          <p><code>index.html</code> is the page Vite serves. Inside <code>src/</code>, <code>main.jsx</code> mounts React into that page and <code>App.jsx</code> holds the main component. <code>package.json</code> lists your dependencies and scripts, including <code>dev</code> and <code>build</code>.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">03</span><div>
+          <h2>Components and props</h2>
+          <p>Components are reusable pieces of UI, usually written as JavaScript functions that return JSX. A parent passes inputs called props, as in <code>&lt;Greeting name="Sam" /&gt;</code>. The <code>Greeting</code> component can read <code>name</code> and display it without changing the prop.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">04</span><div>
+          <h2>Managing state with useState</h2>
+          <p>State is a component’s memory. Import <code>useState</code> from <code>react</code>, then write <code>const [count, setCount] = useState(0)</code>. Call <code>setCount(previous =&gt; previous + 1)</code> to increment the count and tell React to render again.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">05</span><div>
+          <h2>Routing with React Router</h2>
+          <p>Install the current React Router with <code>npm install react-router</code>. Wrap your app in <code>BrowserRouter</code> and use <code>Routes</code> and <code>Route</code> to map URLs to components. Use <code>Link</code> for navigation without reloading the whole page.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">06</span><div>
+          <h2>Styling with plain CSS and variables</h2>
+          <p>Import a stylesheet like <code>./index.css</code> from <code>main.jsx</code>. Set reusable values on <code>:root</code>, such as <code>--accent: #315b48;</code>, then use <code>color: var(--accent);</code> where you want that color. In JSX, apply CSS classes with <code>className</code>.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">07</span><div>
+          <h2>Creating a Supabase project and table</h2>
+          <p>In the Supabase dashboard, create a project and use the Table Editor to create a <code>notes</code> table. Start with an <code>id</code> primary key, a <code>title</code> text column, and a <code>created_at</code> timestamp with a default of <code>now()</code>.</p>
+          <p>Enable Row Level Security. For private notes, add a <code>user_id</code> column and policies that let authenticated users access only their own rows.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">08</span><div>
+          <h2>Fetching data with useEffect</h2>
+          <p>Install the client with <code>npm install @supabase/supabase-js</code> and initialize it with <code>createClient</code>. Inside <code>useEffect</code>, call an async function that awaits <code>supabase.from('notes').select('*')</code>. Show a loading state, handle <code>error</code>, and store successful results in state.</p>
+          <p>List any reactive values the effect reads as dependencies, and ignore stale results if the component unmounts or those values change.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">09</span><div>
+          <h2>Creating, updating, and deleting data</h2>
+          <p>On <code>supabase.from('notes')</code>, use <code>.insert({ title })</code> to add a row, <code>.update({ title }).eq('id', id)</code> to change one, and <code>.delete().eq('id', id)</code> to remove one. Include any other required fields, and always filter updates and deletes to the intended row.</p>
+          <p>Check the returned <code>error</code> and refresh the displayed notes after a successful change.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">10</span><div>
+          <h2>Environment variables and deploying</h2>
+          <p>Put <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_PUBLISHABLE_KEY</code> in <code>.env.local</code> and read them with <code>import.meta.env</code>. Values with the <code>VITE_</code> prefix are public in the built app. Never put a secret or service-role key there.</p>
+          <p>Set those variables on your host, run <code>npm run build</code>, and deploy <code>dist/</code>. Configure the host to serve <code>index.html</code> for client-side routes so direct visits and refreshes work.</p>
+        </div></article>
+        <article class="note git-note"><span class="chapter" aria-hidden="true">11</span><div>
+          <h2>Saving your work with Git and pushing to GitHub</h2>
+          <p>A commit is a snapshot of the changes you’ve staged, saved in your local Git history with a message. Keep each commit focused on one change so it’s easier to review, track down a bug, or undo that change later.</p>
+          <h3>First-time setup</h3>
+          <p>If your project isn’t already a Git repository, run <code>git init</code> in the project folder. Before staging files or making your first commit, create or update <code>.gitignore</code> in that folder with these entries so installed dependencies and local secrets stay out of GitHub:</p>
+          <pre tabindex="0" role="region" aria-label="Git ignore entries"><code>node_modules/
+.env
+.env.local</code></pre>
+          <p>Run the first three commands in the routine below to make your first commit. Then create an empty repository on GitHub without a README, license, or <code>.gitignore</code>. Replace <code>YOUR-NAME</code> and <code>YOUR-REPO</code> with your GitHub username and repository name:</p>
+          <pre tabindex="0" role="region" aria-label="First push commands"><code>git remote add origin https://github.com/YOUR-NAME/YOUR-REPO.git
+ git branch -M main
+ git push -u origin main</code></pre>
+          <p>These commands name your GitHub remote <code>origin</code>, rename your local branch to <code>main</code>, and push it while setting <code>origin/main</code> as its upstream. That’s why later pushes can use just <code>git push</code>. For HTTPS pushes, GitHub requires browser sign-in or a personal access token instead of your account password.</p>
+          <h3>Everyday workflow</h3>
+          <p>Use <code>git status</code> to see what changed and <code>git add</code> to stage the changes you want. Use <code>git add .</code> from the project root only if you intend to stage all changes Git isn’t ignoring. Replace <code>message</code> with a short description, then push the commit to GitHub:</p>
+          <pre tabindex="0" role="region" aria-label="Everyday Git commands"><code>git status
+ git add .
+ git commit -m "message"
+ git push</code></pre>
+        </div></article>
+      </div>
+    </section>
+
+    <section id="my-notes" aria-labelledby="my-notes-heading">
+      <div class="section-heading">
+        <div><h2 id="my-notes-heading">My notes</h2><p>Keep track of what you’re learning. Notes stay in this browser.</p></div>
+      </div>
+      <p id="storage-warning" class="storage-warning" role="status" hidden></p>
+      <div class="note editor">
+        <h2 id="form-heading">New note</h2>
+        <form id="note-form" aria-labelledby="form-heading">
+          <label for="note-title">Title <span class="required-label">(required)</span></label>
+          <input id="note-title" name="title" required placeholder="Give your note a title">
+          <label for="note-body">Body</label>
+          <textarea id="note-body" name="body" rows="5" placeholder="What did you learn today?"></textarea>
+          <div class="actions">
+            <button class="button button-primary" id="save-note" type="submit">Save note</button>
+            <button class="button" id="cancel-edit" type="button" hidden>Cancel</button>
+          </div>
+        </form>
+      </div>
+      <h2 class="saved-heading" id="saved-heading">Saved notes</h2>
+      <p class="visually-hidden" id="note-status" role="status"></p>
+      <p class="note empty-state" id="empty-notes">No notes yet</p>
+      <ul class="saved-list" id="saved-notes" aria-labelledby="saved-heading"></ul>
+      <noscript><p>Enable JavaScript to save and edit your notes.</p></noscript>
+    </section>
+  </main>
+
+  <footer class="site-footer shell"><span>Fieldnotes<span class="brand-dot">.</span></span><span>A little progress every day.</span></footer>
+</body>
+</html>
