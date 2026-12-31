@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A practical web development guide and a personal notebook that lives in your browser.">
+  <meta name="description" content="A 25-chapter practical web development guide and a personal notebook that lives in your browser.">
   <title>Fieldnotes — The web dev notebook</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -64,7 +64,7 @@
     <section id="guide" aria-labelledby="guide-heading">
       <div class="section-heading">
         <div><h2 id="guide-heading">Build guide</h2><p>From an empty folder to a deployed app.</p></div>
-        <span class="badge">11 CHAPTERS</span>
+        <span class="badge">25 CHAPTERS</span>
       </div>
       <div class="guide-list">
         <article class="note"><span class="chapter" aria-hidden="true">01</span><div>
@@ -131,6 +131,171 @@
  git add .
  git commit -m "message"
  git push</code></pre>
+        </div></article>
+      
+        <article class="note"><span class="chapter" aria-hidden="true">12</span><div>
+          <h2>JavaScript foundations: values, variables, and functions</h2>
+          <p>JavaScript makes a page interactive. Store information with <code>const</code> when a variable will not be reassigned and <code>let</code> when it will. Common values include strings, numbers, booleans, <code>null</code>, and <code>undefined</code>.</p>
+          <pre tabindex="0" role="region" aria-label="JavaScript variables and function"><code>const learner = "Amina";
+let lessonsCompleted = 0;
+
+function greet(name) {
+  return `Hello, ${name}!`;
+}
+
+lessonsCompleted += 1;
+console.log(greet(learner));</code></pre>
+          <p>A function groups reusable instructions. Give it inputs (parameters), return a result when needed, and use clear names. Practise by writing functions that calculate a total, convert Celsius to Fahrenheit, and check whether a number is even.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">13</span><div>
+          <h2>Arrays, objects, and modern JavaScript</h2>
+          <p>Arrays hold ordered collections; objects describe things with named properties. Use <code>map</code> to transform items, <code>filter</code> to select items, and <code>find</code> to get the first match.</p>
+          <pre tabindex="0" role="region" aria-label="Arrays and objects example"><code>const products = [
+  { name: "Notebook", price: 12 },
+  { name: "Pen", price: 3 }
+];
+
+const names = products.map(product => product.name);
+const affordable = products.filter(product => product.price < 10);
+
+const { name, price } = products[0];
+const updated = [...products, { name: "Ruler", price: 5 }];</code></pre>
+          <p>Learn destructuring, spread syntax, template literals, optional chaining (<code>?.</code>), and nullish coalescing (<code>??</code>). Practise by calculating the total value of a shopping basket.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">14</span><div>
+          <h2>The DOM, events, and forms</h2>
+          <p>The Document Object Model (DOM) is the browser's object representation of a page. Select elements with <code>querySelector</code>, update text with <code>textContent</code>, and listen for user actions with <code>addEventListener</code>.</p>
+          <pre tabindex="0" role="region" aria-label="DOM event example"><code>const button = document.querySelector("#add");
+const output = document.querySelector("#output");
+
+button.addEventListener("click", () => {
+  output.textContent = "You clicked the button!";
+});</code></pre>
+          <p>For forms, listen for the <code>submit</code> event and call <code>event.preventDefault()</code> when handling submission in JavaScript. Read values from form controls, validate them, and show helpful feedback. Build a small task list with an add form.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">15</span><div>
+          <h2>Asynchronous JavaScript, promises, and fetch</h2>
+          <p>Network requests take time, so JavaScript handles them asynchronously. A Promise represents a result that may be available later. Use <code>async</code>/<code>await</code> to write asynchronous code clearly, and handle failures with <code>try</code>/<code>catch</code>.</p>
+          <pre tabindex="0" role="region" aria-label="Fetch API example"><code>async function loadUsers() {
+  try {
+    const response = await fetch("/api/users");
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+    const users = await response.json();
+    console.log(users);
+  } catch (error) {
+    console.error("Could not load users:", error);
+  }
+}</code></pre>
+          <p>Remember that <code>fetch</code> does not reject for HTTP errors such as 404, so check <code>response.ok</code>. Practise by fetching data from a public test API and displaying loading, success, empty, and error states.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">16</span><div>
+          <h2>React beyond your first component</h2>
+          <p>Break interfaces into small components with clear responsibilities. Use props to pass data down and state to hold information that changes. Keep components pure where possible and use stable IDs as list keys.</p>
+          <pre tabindex="0" role="region" aria-label="React list component"><code>function ProductList({ products }) {
+  return (
+    &lt;ul&gt;
+      {products.map(product =&gt; (
+        &lt;li key={product.id}&gt;
+          {product.name} — {product.price}
+        &lt;/li&gt;
+      ))}
+    &lt;/ul&gt;
+  );
+}</code></pre>
+          <p>Learn controlled inputs, lifting state to a shared parent, conditional rendering, and composing components. Hooks such as <code>useState</code> and <code>useEffect</code> must be called at the top level of React components or custom hooks. Build a searchable product list with a form.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">17</span><div>
+          <h2>HTTP, REST APIs, and JSON</h2>
+          <p>HTTP is the request-and-response protocol used by browsers and servers. Common methods include <code>GET</code> to read, <code>POST</code> to create, <code>PATCH</code> to partially update, <code>PUT</code> to replace, and <code>DELETE</code> to remove resources.</p>
+          <p>REST is a style for designing resource-oriented APIs. JSON is a text format commonly used to exchange structured data. Learn status-code families: 2xx success, 3xx redirection, 4xx client errors, and 5xx server errors.</p>
+          <p>Practise by documenting endpoints for a simple inventory app: list products, get one product, create a product, update its quantity, and delete it. Include request bodies, response examples, and possible errors.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">18</span><div>
+          <h2>Node.js and Express fundamentals</h2>
+          <p>Node.js lets JavaScript run outside the browser. Express is a web framework for defining routes and middleware. Create a project, install Express, and start with a small server.</p>
+          <pre tabindex="0" role="region" aria-label="Express server example"><code>import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok" });
+});
+
+app.listen(3000, () => {
+  console.log("Server listening on port 3000");
+});</code></pre>
+          <p>Understand request parameters, query strings, request bodies, response status codes, middleware order, and centralized error handling. Validate incoming data and never trust client input. Build CRUD routes for products before connecting a database.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">19</span><div>
+          <h2>PostgreSQL and relational database basics</h2>
+          <p>A relational database stores data in tables. Rows represent records and columns represent attributes. A primary key identifies a row; a foreign key links related records. Use constraints to protect data integrity.</p>
+          <pre tabindex="0" role="region" aria-label="SQL table and query example"><code>CREATE TABLE products (
+  id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  name text NOT NULL,
+  quantity integer NOT NULL DEFAULT 0
+);
+
+SELECT name, quantity
+FROM products
+WHERE quantity < 10
+ORDER BY name;</code></pre>
+          <p>Practise <code>INSERT</code>, <code>SELECT</code>, <code>UPDATE</code>, <code>DELETE</code>, joins, indexes, and transactions. Learn why parameterized queries matter and avoid building SQL by concatenating untrusted input.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">20</span><div>
+          <h2>Authentication, authorization, and web security</h2>
+          <p>Authentication answers “Who are you?” Authorization answers “What are you allowed to do?” Protect private routes on the server, validate every request, and apply least-privilege access rules.</p>
+          <p>Never store plain-text passwords. Use a trusted password-hashing algorithm such as Argon2id or bcrypt. Understand secure session cookies, CSRF protections where relevant, and safe token handling. Do not place private API keys or service-role credentials in frontend code.</p>
+          <p>Study common risks such as cross-site scripting (XSS), SQL injection, broken access control, and exposed secrets. Practise by reviewing your own app's inputs, permissions, dependencies, and deployment settings.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">21</span><div>
+          <h2>Git branches, pull requests, and collaboration</h2>
+          <p>A branch lets you work on a change without directly changing the main line of development. Create a focused branch, commit related changes, push it, and open a pull request for review.</p>
+          <pre tabindex="0" role="region" aria-label="Git branch workflow"><code>git switch -c feature/product-search
+git status
+git add .
+git commit -m "Add product search"
+git push -u origin feature/product-search</code></pre>
+          <p>Learn how to review diffs, respond to feedback, merge a pull request, and resolve conflicts. Pull the latest main branch before starting new work. Never commit passwords, API keys, or local environment files.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">22</span><div>
+          <h2>Debugging, testing, and code quality</h2>
+          <p>Debug systematically: reproduce the issue, read the error, isolate the smallest failing case, inspect values, and verify the fix. Use browser developer tools, breakpoints, and network inspection rather than guessing.</p>
+          <p>Unit tests check small functions; integration tests check collaborating parts; end-to-end tests exercise complete user flows. Test normal cases, edge cases, invalid input, and failure paths. Keep functions focused and name variables clearly.</p>
+          <p>For practice, write tests for a quantity validator: reject negative values, reject non-numbers, accept zero only if the business rule allows it, and prevent issuing more than available stock.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">23</span><div>
+          <h2>Deployment, environment variables, and domains</h2>
+          <p>Deployment makes your app available to users. A static frontend can be hosted on a static hosting platform; a backend needs a runtime or serverless environment. Configure build commands and output folders for your chosen stack.</p>
+          <p>Environment variables separate configuration from source code. Frontend variables are often bundled into public files, so treat them as public. Keep server secrets in the hosting provider's secret settings, not in Git or browser code.</p>
+          <p>Learn DNS records such as A, AAAA, CNAME, and TXT; configure HTTPS; check build logs; and test direct navigation, refreshes, forms, and API calls after release. Keep a rollback plan.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">24</span><div>
+          <h2>Portfolio projects that prove your skills</h2>
+          <p>Build projects that solve a clear problem and demonstrate complete workflows. Start small, write down the user stories, sketch the screens, design the data model, then build and test one feature at a time.</p>
+          <ul>
+            <li><strong>Personal portfolio:</strong> responsive pages, project details, accessible navigation, and a contact method.</li>
+            <li><strong>Task manager:</strong> create, edit, complete, filter, and delete tasks with persistent storage.</li>
+            <li><strong>Inventory tracker:</strong> products, locations, stock movements, validation, and a transaction history.</li>
+            <li><strong>Small SaaS app:</strong> authentication, user-specific data, role checks, and clear onboarding.</li>
+          </ul>
+          <p>For every project, include a useful README, screenshots, setup instructions, a live demo when possible, and a short explanation of the decisions you made.</p>
+        </div></article>
+        <article class="note"><span class="chapter" aria-hidden="true">25</span><div>
+          <h2>A practical study routine and knowledge checks</h2>
+          <p>Consistency matters more than marathon sessions. Choose one small learning goal, read or watch a focused lesson, write code yourself, and finish by explaining what you learned in your own words.</p>
+          <p>Use this repeatable session: review yesterday's notes; learn one concept; follow an example; close the reference and rebuild it from memory; solve a small exercise; record what confused you and what to revisit.</p>
+          <h3>Check your understanding</h3>
+          <ul>
+            <li>Can you explain the difference between <code>let</code> and <code>const</code>?</li>
+            <li>When would you use <code>map</code> instead of <code>filter</code>?</li>
+            <li>Why should a server validate data even when the frontend has validation?</li>
+            <li>What is the difference between authentication and authorization?</li>
+            <li>How would you investigate a failed API request?</li>
+          </ul>
+          <p>If you cannot explain an answer simply, revisit the lesson and build a tiny example. Save your answers in My notes so you can track your progress.</p>
         </div></article>
       </div>
     </section>
