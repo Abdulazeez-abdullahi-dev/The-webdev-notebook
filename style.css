@@ -308,3 +308,8 @@ input, textarea { min-width: 0; max-width: 100%; }
  .learning-stage { margin-block: 1.6rem; }
  .stage-heading { margin-bottom: .8rem; }
 }
+
+.lesson-task { margin-block: 1rem .75rem; padding: .9rem 1rem; border: 1px solid var(--line, #cbd5e1); border-radius: .7rem; }
+.lesson-task p { margin: .35rem 0 0; }
+.lesson-check { margin-top: .85rem; padding-top: .75rem; border-top: 1px dashed var(--line, #cbd5e1); }
+.lesson-content { min-width: 0; }
