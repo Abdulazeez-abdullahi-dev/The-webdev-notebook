@@ -290,3 +290,21 @@ input, textarea { min-width: 0; max-width: 100%; }
   .playground-panel, .quiz-panel { padding: var(--space-6); }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Progressive curriculum stages and lesson teaching blocks */
+.learning-stage { margin-block: 2.2rem; }
+.stage-heading { max-width: 48rem; margin: 0 0 1rem; padding: 0 0 .9rem; border-bottom: 1px solid var(--line, #dbe1ea); }
+.stage-heading h3 { margin: .2rem 0 .35rem; font-size: clamp(1.3rem, 3vw, 1.75rem); line-height: 1.2; }
+.stage-heading > p:last-child { margin: 0; color: var(--muted, #64748b); }
+.stage-lessons { display: grid; gap: 1rem; }
+.lesson-card { align-items: start; }
+.lesson-content { min-width: 0; }
+.lesson-content > h3 { margin: 1.15rem 0 .45rem; font-size: .98rem; }
+.lesson-content > p { line-height: 1.7; }
+.lesson-lead { font-weight: 600; }
+.lesson-check { margin-top: 1rem; padding-top: .8rem; border-top: 1px dashed var(--line, #cbd5e1); }
+.lesson-card pre { max-width: 100%; overflow-x: auto; }
+@media (max-width: 35.999rem) {
+ .learning-stage { margin-block: 1.6rem; }
+ .stage-heading { margin-bottom: .8rem; }
+}
