@@ -492,15 +492,15 @@ if (yearElement) {
   yearElement.textContent = String(new Date().getFullYear());
 }`,
 explain:[
-"use strict" enables stricter JavaScript parsing and catches some common mistakes.",
-:"querySelector finds the first matching element. The null checks mean the script will not throw if the menu markup is removed or changed.",
-:"closeMenu is a small reusable function so all close paths update both the visual class and aria-expanded state.",
-:"aria-expanded communicates the menu state to assistive technology. It must always match what is actually visible.",
-:"The click listener on the navigation closes the menu after a visitor follows a link.",
-:"Escape closes the menu and returns keyboard focus to the button, which gives keyboard users a predictable place to continue.",
-:"The outside-click handler closes the open menu when the visitor taps elsewhere. It does not intercept or cancel the other click.",
-:"The resize handler closes the mobile menu when the viewport becomes wider than the mobile breakpoint.",
-:"textContent is used for the year rather than innerHTML. The year is plain text and should not be interpreted as markup."
+"The strict-mode directive enables stricter JavaScript parsing and catches some common mistakes.",
+"querySelector finds the first matching element. The null checks mean the script will not throw if the menu markup is removed or changed.",
+"closeMenu is a small reusable function so all close paths update both the visual class and aria-expanded state.",
+"aria-expanded communicates the menu state to assistive technology. It must always match what is actually visible.",
+"The click listener on the navigation closes the menu after a visitor follows a link.",
+"Escape closes the menu and returns keyboard focus to the button, which gives keyboard users a predictable place to continue.",
+"The outside-click handler closes the open menu when the visitor taps elsewhere. It does not intercept or cancel the other click.",
+"The resize handler closes the mobile menu when the viewport becomes wider than the mobile breakpoint.",
+"textContent is used for the year rather than innerHTML. The year is plain text and should not be interpreted as markup."
 ],
 test:"At a narrow viewport, open and close the menu by touch, Enter and Space. Check aria-expanded in DevTools. Press Escape while open and confirm focus returns to the menu button. Widen the viewport and confirm the mobile menu state resets."
 }
